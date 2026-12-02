@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Mannat Hostel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111827;--mute:#6b7280;--line:#eef0f3;--acc:#ff6b35;--soft:#fff6f1}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+section{padding:96px 22px}
+.wrap{max-width:1080px;margin:auto}
+.eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:600;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--acc);transform-origin:left}
+h2{font-size:clamp(1.8rem,5.5vw,2.8rem);line-height:1.15;letter-spacing:-.02em;font-weight:700;margin-bottom:12px}
+h2 .w{display:inline-block;overflow:hidden;vertical-align:top}
+h2 .w>span{display:inline-block}
+.sub{color:var(--mute);max-width:520px;margin-bottom:48px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:14px 26px;border-radius:50px;font-weight:600;font-size:.95rem;border:0;cursor:pointer}
+.btn.acc{background:var(--acc)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn .i{width:18px;height:18px}
+
+#bar{position:fixed;top:0;left:0;width:100%;height:3px;background:var(--acc);transform:scaleX(0);transform-origin:left;z-index:300}
+
+header{position:fixed;top:0;width:100%;z-index:200;background:rgba(255,255,255,.85);backdrop-filter:blur(12px)}
+nav{max-width:1080px;margin:auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:1.2rem;letter-spacing:-.02em}.logo i{color:var(--acc);font-style:normal}
+.links{display:flex;gap:30px;font-size:.92rem;font-weight:500;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.burger{display:none;background:none;border:0;cursor:pointer;color:var(--ink)}
+
+.hero{min-height:100svh;padding-top:110px;display:flex;align-items:center;background:radial-gradient(900px 500px at 85% 40%,var(--soft),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,8vw,4.4rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero h1 .l{display:block;overflow:hidden}
+.hero h1 .l>span{display:block}
+.hero p{color:var(--mute);max-width:430px;margin-bottom:30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:36px;margin-top:44px}
+.stats b{display:block;font-size:1.7rem;font-weight:700}
+.stats small{color:var(--mute);font-size:.8rem}
+#gl-wrap{position:relative;height:min(560px,70vh)}
+#gl{width:100%;height:100%;display:block}
+.chip{position:absolute;background:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;box-shadow:0 14px 34px rgba(17,24,39,.1)}
+.chip .i{color:var(--acc);width:20px;height:20px}
+.c1{top:12%;left:0}.c2{bottom:14%;right:0}
+
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;white-space:nowrap}
+.marq div{display:inline-flex;gap:48px;padding-right:48px;font-weight:600;color:var(--mute);align-items:center}
+.marq span{display:inline-flex;align-items:center;gap:10px}
+.marq .i{color:var(--acc);width:20px;height:20px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 24px;will-change:transform;transform-style:preserve-3d}
+.card .ic{width:52px;height:52px;border-radius:16px;background:var(--soft);color:var(--acc);display:grid;place-items:center;margin-bottom:18px;transform:translateZ(30px)}
+.card h3{font-size:1.05rem;margin-bottom:6px;transform:translateZ(20px)}
+.card p{color:var(--mute);font-size:.9rem}
+.alt{background:#fafafa}
+
+.room .price{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin:8px 0 14px}
+.room .price small{font-size:.8rem;color:var(--mute);font-weight:500}
+.room ul{list-style:none;display:grid;gap:8px;margin-bottom:22px;color:var(--mute);font-size:.9rem}
+.room li{display:flex;gap:10px;align-items:center}
+.room li .i{width:16px;height:16px;color:var(--acc);stroke-width:2.4}
+.room.pop{background:var(--ink);color:#fff;border-color:var(--ink)}
+.room.pop ul,.room.pop .price small{color:#9ca3af}
+.badge{display:inline-flex;gap:6px;align-items:center;background:var(--acc);color:#fff;font-size:.7rem;font-weight:600;padding:4px 10px;border-radius:50px;margin-bottom:10px}
+.badge .i{width:12px;height:12px;fill:#fff}
+
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.gal div{aspect-ratio:1;border-radius:22px;background:linear-gradient(145deg,#fff1ea,#ffd9c7);display:grid;place-items:center;color:var(--acc);overflow:hidden}
+.gal .i{width:40px;height:40px;stroke-width:1.3}
+
+.t p{font-size:.98rem;margin-bottom:14px}
+.t .stars{display:flex;gap:2px;color:var(--acc);margin-bottom:12px}
+.t .stars .i{width:15px;height:15px;fill:var(--acc)}
+.t small{color:var(--mute)}
+
+.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
+form{display:grid;gap:12px}
+input,select,textarea{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--acc)}
+.info{display:grid;gap:22px;align-content:start}
+.info div{display:flex;gap:14px;align-items:flex-start;color:var(--mute);font-size:.92rem}
+.info .i{color:var(--acc);margin-top:2px}
+.info b{color:var(--ink);display:block}
+
+footer{border-top:1px solid var(--line);text-align:center;padding:28px 20px;color:var(--mute);font-size:.85rem}
+.wa{position:fixed;right:16px;bottom:16px;width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;z-index:250;box-shadow:0 10px 24px rgba(37,211,102,.4)}
+
+@media(max-width:768px){
+  section{padding:68px 18px}
+  .burger{display:block}
+  .links{position:fixed;top:57px;right:0;width:72%;height:calc(100svh - 57px);background:#fff;flex-direction:column;padding:34px 28px;gap:24px;font-size:1.1rem;transform:translateX(100%);transition:transform .35s;box-shadow:-14px 0 30px rgba(0,0,0,.06)}
+  .links.open{transform:none}
+  .hero{padding-top:90px;min-height:auto}
+  .hero .wrap,.contact{grid-template-columns:1fr}
+  #gl-wrap{height:340px;order:-1}
+  .btn{width:100%;justify-content:center}
+  .cta{flex-direction:column}
+  .stats{justify-content:space-between;gap:10px}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="food" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="wifi" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></symbol>
+<symbol id="wash" viewBox="0 0 24 24"><path d="M3 6h3"/><path d="M17 6h.01"/><rect width="18" height="20" x="3" y="2" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M12 18a2.5 2.5 0 0 0 0-5 2.5 2.5 0 0 1 0-5"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+<symbol id="zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
+<symbol id="park" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></symbol>
+<symbol id="bed" viewBox="0 0 24 24"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
+<symbol id="sofa" viewBox="0 0 24 24"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/><path d="M4 18v2M20 18v2"/></symbol>
+<symbol id="bath" viewBox="0 0 24 24"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M2 12h20"/><path d="m7 19-1 2M17 19l1 2"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-2.93 1.41-1.41m11.32-11.32 1.41-1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41"/></symbol>
+</defs></svg>
+
+<header><nav>
+  <a href="#home" class="logo">Mannat<i>.</i>Hostel</a>
+  <div class="links" id="links">
+    <a href="#about">About</a><a href="#rooms">Rooms</a><a href="#facilities">Facilities</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu"><svg class="i"><use href="#menu"/></svg></button>
+</nav></header>
+
+<section class="hero" id="home"><div class="wrap">
+  <div>
+    <div class="eyebrow ha">Safe · Clean · Affordable</div>
+    <h1><span class="l"><span>Your home</span></span><span class="l"><span>away from <em>home.</em></span></span></h1>
+    <p class="ha">Comfortable rooms, homely food and 24×7 security for students and working professionals.</p>
+    <div class="cta ha">
+      <a href="#contact" class="btn mag">Book a visit <svg class="i"><use href="#arrow"/></svg></a>
+      <a href="#rooms" class="btn line mag">View rooms</a>
+    </div>
+    <div class="stats ha">
+      <div><b data-n="150">0</b><small>Residents</small></div>
+      <div><b data-n="40">0</b><small>Rooms</small></div>
+      <div><b data-n="5">0</b><small>Years</small></div>
+    </div>
+  </div>
+  <div id="gl-wrap">
+    <canvas id="gl"></canvas>
+    <div class="chip c1"><svg class="i"><use href="#shield"/></svg>24×7 Security</div>
+    <div class="chip c2"><svg class="i"><use href="#wifi"/></svg>Free WiFi</div>
+  </div>
+</div></section>
+
+<div class="marq"><div id="mq">
+  <span><svg class="i"><use href="#wifi"/></svg>WiFi</span><span><svg class="i"><use href="#food"/></svg>Homely Meals</span>
+  <span><svg class="i"><use href="#shield"/></svg>CCTV</span><span><svg class="i"><use href="#wash"/></svg>Laundry</span>
+  <span><svg class="i"><use href="#zap"/></svg>Power Backup</span><span><svg class="i"><use href="#drop"/></svg>RO Water</span>
+</div></div>
+
+<section id="about"><div class="wrap">
+  <div class="eyebrow rv">About</div>
+  <h2 class="split">Why choose Mannat Hostel?</h2>
+  <p class="sub rv">A peaceful, secure and well-managed stay close to colleges and offices.</p>
+  <div class="grid">
+    <div class="card tilt rv"><div class="ic"><svg class="i"><use href="#shield"/></svg></div><h3>24×7 Security</h3><p>CCTV and controlled entry.</p></div>
+    <div class="card tilt rv"><div class="ic"><svg class="i"><use href="#food"/></svg></div><h3>Homely Food</h3><p>Hygienic breakfast, lunch and dinner.</p></div>
+    <div class="card tilt rv"><div class="ic"><svg class="i"><use href="#pin"/></svg></div><h3>Prime Location</h3><p>Near colleges, metro and markets.</p></div>
+    <div class="card tilt rv"><div class="ic"><svg class="i"><use href="#wallet"/></svg></div><h3>Pocket Friendly</h3><p>Transparent pricing, no hidden fees.</p></div>
+  </div>
+</div></section>
+
+<section id="rooms" class="alt"><div class="wrap">
+  <div class="eyebrow rv">Rooms</div>
+  <h2 class="split">Choose your stay</h2>
+  <p class="sub rv">Sample prices for the demo.</p>
+  <div class="grid">
+    <div class="card room tilt rv"><div class="ic"><svg class="i"><use href="#bed"/></svg></div><h3>Triple Sharing</h3><div class="price">₹5,500<small> /month</small></div>
+      <ul><li><svg class="i"><use href="#check"/></svg>3 beds + cupboards</li><li><svg class="i"><use href="#check"/></svg>WiFi + study table</li><li><svg class="i"><use href="#check"/></svg>Common washroom</li></ul>
+      <a href="#contact" class="btn line">Enquire</a></div>
+    <div class="card room pop tilt rv"><span class="badge"><svg class="i"><use href="#star"/></svg>Popular</span><h3>Double Sharing</h3><div class="price">₹7,500<small> /month</small></div>
+      <ul><li><svg class="i"><use href="#check"/></svg>2 beds, attached washroom</li><li><svg class="i"><use href="#check"/></svg>WiFi + study table</li><li><svg class="i"><use href="#check"/></svg>Daily housekeeping</li></ul>
+      <a href="#contact" class="btn acc">Enquire</a></div>
+    <div class="card room tilt rv"><div class="ic"><svg class="i"><use href="#bed"/></svg></div><h3>Single Room</h3><div class="price">₹11,000<small> /month</small></div>
+      <ul><li><svg class="i"><use href="#check"/></svg>Private room + washroom</li><li><svg class="i"><use href="#check"/></svg>AC option</li><li><svg class="i"><use href="#check"/></svg>Full privacy</li></ul>
+      <a href="#contact" class="btn line">Enquire</a></div>
+  </div>
+</div></section>
+
+<section id="facilities"><div class="wrap">
+  <div class="eyebrow rv">Facilities</div>
+  <h2 class="split">Everything you need</h2>
+  <p class="sub rv">Comfort and convenience, included.</p>
+  <div class="grid">
+    <div class="card tilt rv"><div class="ic"><svg class="i"><use href="#wifi"/></svg></div><h3>High-speed WiFi</h3><p>Reliable for study and work.</p></div>
+    <div class="card tilt rv"><div class="ic"><svg class="i"><use href="#wash"/></svg></div><h3>Laundry</h3><p>Washing machines on every floor.</p></div>
+    <div class="card tilt rv"><div class="ic"><svg class="i"><use href="#drop"/></svg></div><h3>RO Water</h3><p>Clean drinking water all day.</p></div>
+    <div class="card tilt rv"><div class="ic"><svg class="i"><use href="#zap"/></svg></div><h3>Power Backup</h3><p>No interruptions, ever.</p></div>
+    <div class="card tilt rv"><div class="ic"><svg class="i"><use href="#spark"/></svg></div><h3>Housekeeping</h3><p>Rooms and common areas cleaned daily.</p></div>
+    <div class="card tilt rv"><div class="ic"><svg class="i"><use href="#park"/></svg></div><h3>Parking</h3><p>Safe space for bikes and scooters.</p></div>
+  </div>
+</div></section>
+
+<section id="gallery" class="alt"><div class="wrap">
+  <div class="eyebrow rv">Gallery</div>
+  <h2 class="split">A look inside</h2>
+  <p class="sub rv">Placeholders. Swap in real photos.</p>
+  <div class="gal">
+    <div class="rv"><svg class="i"><use href="#bed"/></svg></div><div class="rv"><svg class="i"><use href="#food"/></svg></div>
+    <div class="rv"><svg class="i"><use href="#book"/></svg></div><div class="rv"><svg class="i"><use href="#sofa"/></svg></div>
+    <div class="rv"><svg class="i"><use href="#bath"/></svg></div><div class="rv"><svg class="i"><use href="#sun"/></svg></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow rv">Reviews</div>
+  <h2 class="split">What residents say</h2>
+  <p class="sub rv">Sample testimonials.</p>
+  <div class="grid">
+    <div class="card t tilt rv"><div class="stars"><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg></div><p>Food is great and the staff is very supportive. Feels like home.</p><small>Rohit · B.Tech</small></div>
+    <div class="card t tilt rv"><div class="stars"><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg></div><p>Safe, clean and close to my college. Highly recommended.</p><small>Anjali · BCA</small></div>
+    <div class="card t tilt rv"><div class="stars"><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg></div><p>Good WiFi and a quiet environment for studying.</p><small>Karan · MBA</small></div>
+  </div>
+</div></section>
+
+<section id="contact" class="alt"><div class="wrap">
+  <div class="eyebrow rv">Contact</div>
+  <h2 class="split">Book your visit</h2>
+  <p class="sub rv">Fill the form and we'll call you back.</p>
+  <div class="contact">
+    <form id="form" class="rv">
+      <input placeholder="Your name" required><input type="tel" placeholder="Phone number" required>
+      <select><option>Triple Sharing</option><option>Double Sharing</option><option>Single Room</option></select>
+      <textarea rows="3" placeholder="Message (optional)"></textarea>
+      <button class="btn acc" type="submit">Send enquiry <svg class="i"><use href="#arrow"/></svg></button>
+    </form>
+    <div class="info rv">
+      <div><svg class="i"><use href="#pin"/></svg><span><b>Address</b>Mannat Hostel, Your Area, City – 000000</span></div>
+      <div><svg class="i"><use href="#phone"/></svg><span><b>Phone</b>+91 00000 00000</span></div>
+      <div><svg class="i"><use href="#clock"/></svg><span><b>Visiting hours</b>9 AM – 8 PM</span></div>
+    </div>
+  </div>
+</div></section>
+
+<footer>© 2026 Mannat Hostel · Demo Preview</footer>
+<a class="wa" href="https://wa.me/910000000000" aria-label="WhatsApp"><svg class="i"><use href="#chat"/></svg></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+/* menu */
+const links=document.getElementById('links'),burger=document.getElementById('burger');
+const setIcon=o=>burger.innerHTML=`<svg class="i"><use href="#${o?'x':'menu'}"/></svg>`;
+burger.onclick=()=>setIcon(links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>{links.classList.remove('open');setIcon(false)});
+
+/* progress */
+gsap.to('#bar',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+
+/* hero intro */
+gsap.set('.hero h1 .l>span',{yPercent:110});
+gsap.timeline({defaults:{ease:'power4.out'}})
+  .to('.hero h1 .l>span',{yPercent:0,duration:1,stagger:.15})
+  .from('.ha',{y:30,opacity:0,duration:.8,stagger:.1},'-=.6')
+  .from('.chip',{scale:.6,opacity:0,duration:.7,stagger:.15,ease:'back.out(2)'},'-=.5');
+gsap.to('.chip',{y:-10,duration:2.2,yoyo:true,repeat:-1,ease:'sine.inOut',stagger:.6});
+
+/* counters */
+document.querySelectorAll('[data-n]').forEach(el=>{
+  const o={v:0};
+  gsap.to(o,{v:+el.dataset.n,duration:2,delay:.8,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v)+'+'});
+});
+
+/* heading word reveal */
+document.querySelectorAll('h2.split').forEach(h=>{
+  h.innerHTML=h.textContent.split(' ').map(w=>`<span class="w"><span>${w}</span></span>`).join(' ');
+  gsap.from(h.querySelectorAll('.w>span'),{yPercent:110,duration:.9,stagger:.07,ease:'power4.out',
+    scrollTrigger:{trigger:h,start:'top 88%'}});
+});
+gsap.utils.toArray('.eyebrow').forEach(e=>gsap.from(e,{opacity:0,x:-20,duration:.7,scrollTrigger:{trigger:e,start:'top 92%'}}));
+
+/* batch reveals */
+gsap.set('.rv',{y:50,opacity:0});
+ScrollTrigger.batch('.rv',{start:'top 90%',onEnter:b=>gsap.to(b,{y:0,opacity:1,duration:.9,stagger:.12,ease:'power3.out'})});
+
+/* marquee */
+const mq=document.getElementById('mq');mq.parentNode.appendChild(mq.cloneNode(true));
+gsap.to('.marq div',{xPercent:-100,duration:22,ease:'none',repeat:-1});
+
+/* 3D tilt cards (desktop pointer) */
+if(fine&&!reduce){
+  document.querySelectorAll('.tilt').forEach(c=>{
+    const rx=gsap.quickTo(c,'rotationX',{duration:.4}),ry=gsap.quickTo(c,'rotationY',{duration:.4});
+    gsap.set(c,{transformPerspective:900});
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();
+      ry(((e.clientX-r.left)/r.width-.5)*14);rx(-((e.clientY-r.top)/r.height-.5)*14)});
+    c.addEventListener('pointerleave',()=>{rx(0);ry(0)});
+  });
+  /* magnetic buttons */
+  document.querySelectorAll('.mag').forEach(b=>{
+    const x=gsap.quickTo(b,'x',{duration:.4}),y=gsap.quickTo(b,'y',{duration:.4});
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();
+      x((e.clientX-r.left-r.width/2)*.25);y((e.clientY-r.top-r.height/2)*.25)});
+    b.addEventListener('pointerleave',()=>{x(0);y(0)});
+  });
+}
+
+/* 3D hostel building (Three.js) */
+(function(){
+  if(!window.THREE)return;
+  const cv=document.getElementById('gl');let r;
+  try{r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){return}
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,1.2,13);
+  sc.add(new THREE.AmbientLight(0xffffff,.9));
+  const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(5,8,6);sc.add(dl);
+  const g=new THREE.Group();sc.add(g);
+  const M=(c,x={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55},x));
+  const white=M(0xffffff),acc=M(0xff6b35),win=M(0xffd9c7,{emissive:0xff9a6c,emissiveIntensity:.35});
+  const edge=new THREE.LineBasicMaterial({color:0xdfe3e8});
+  for(let i=0;i<4;i++){
+    const f=new THREE.Mesh(new THREE.BoxGeometry(3.2,.9,2.2),white);f.position.y=i;g.add(f);
+    const e=new THREE.LineSegments(new THREE.EdgesGeometry(f.geometry),edge);e.position.y=i;g.add(e);
+    for(let j=0;j<3;j++){
+      if(i===0&&j===1){const d=new THREE.Mesh(new THREE.BoxGeometry(.6,.7,.06),acc);d.position.set(0,-.1,1.13);g.add(d);continue}
+      const w=new THREE.Mesh(new THREE.BoxGeometry(.55,.4,.05),win);w.position.set(-1+j,i,1.12);g.add(w);
+    }
+  }
+  const roof=new THREE.Mesh(new THREE.BoxGeometry(3.5,.22,2.5),acc);roof.position.y=3.55;g.add(roof);
+  const base=new THREE.Mesh(new THREE.BoxGeometry(5,.15,4),M(0xf3f4f6));base.position.y=-.55;g.add(base);
+  const orbs=[];
+  for(let k=0;k<5;k++){
+    const o=new THREE.Mesh(new THREE.BoxGeometry(.3,.3,.3),k%2?acc:white);
+    o.position.set((Math.random()-.5)*7,Math.random()*4,(Math.random()-.5)*3+1);g.add(o);orbs.push(o);
+  }
+  g.position.y=-1.8;g.rotation.y=-.6;
+  function size(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  size();addEventListener('resize',size);
+  gsap.from(g.scale,{x:.01,y:.01,z:.01,duration:1.4,ease:'elastic.out(1,.7)',delay:.3});
+  if(!reduce){
+    gsap.to(g.rotation,{y:1.4,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+    gsap.to(g.position,{y:-.6,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  }
+  let mx=0,my=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+  (function loop(t){
+    requestAnimationFrame(loop);if(!vis)return;
+    t*=.001;g.rotation.x+=((my*.25)-g.rotation.x)*.05;
+    cam.position.x+=((mx*1.2)-cam.position.x)*.05;cam.lookAt(0,.4,0);
+    orbs.forEach((o,i)=>{o.position.y+=Math.sin(t+i)*.004;o.rotation.x=o.rotation.y=t*.6+i});
+    r.render(sc,cam);
+  })(0);
+})();
+
+/* form demo */
+document.getElementById('form').onsubmit=e=>{e.preventDefault();alert('Thanks! We will contact you shortly. (Demo)');e.target.reset()};
+</script>
+</body>
+</html>
